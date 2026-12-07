@@ -4,9 +4,10 @@
   1) 04_报告/治理报告.docx      —— 按《数据治理报告提纲》结构，含图表与表格
   2) 作业文档（题目A）           —— 按《期末大作业》五个章节填充，封面与目录不动
 所有数字取自 02_分析/中间结果/report_facts.json，保证与工具结果一致。
-作者标识：学号 ________ / 姓名 ________
+作者标识：学号 202364112 / 姓名 汤银晓（可用环境变量 STUDENT_ID / STUDENT_NAME 覆盖）
 """
 import json
+import os
 from pathlib import Path
 
 from docx import Document
@@ -17,7 +18,19 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-ROOT = Path(r"D:\tyx\data-asset-inspector")
+def _project_root(start: Path) -> Path:
+    """向上找到含 01_数据 的目录作为项目根，避免硬编码绝对路径。"""
+    for p in [start, *start.parents]:
+        if (p / "01_数据").is_dir():
+            return p
+    return start.parents[2]
+
+
+ROOT = _project_root(Path(__file__).resolve().parent)
+
+STUDENT_ID = os.environ.get("STUDENT_ID", "202364112")
+STUDENT_NAME = os.environ.get("STUDENT_NAME", "汤银晓")
+
 FACTS = json.loads((ROOT / "02_分析/中间结果/report_facts.json").read_text(encoding="utf-8"))
 CHART = ROOT / "04_报告/图"
 SHOT = ROOT / "06_过程/截图"
@@ -243,7 +256,7 @@ def build_paper(doc):
     heading(doc, "1. 准备数据分析环境", 3)
     body(doc, "读取方案要解决三件事：中文列名与 BOM、文本型日期、以及“同一环境重跑两次结果必须一致”。读取器统一用 utf-8-sig 打开，去掉首列列名的 \\ufeff；"
               "所有字段先按字符串读入，不做隐式类型推断，日期与数值再按显式规则转换，避免“Excel 自动识别”带来的口径漂移。核心代码如下。")
-    code_block(doc, "# 学号 ________ / 姓名 ________\n"
+    code_block(doc, f"# 学号 {STUDENT_ID} / 姓名 {STUDENT_NAME}\n"
                     "def read_csv(path):\n"
                     "    with open(path, 'r', encoding='utf-8-sig', newline='') as f:\n"
                     "        reader = csv.DictReader(f)\n"
@@ -707,6 +720,32 @@ ASSIGN = Path(r"C:/Users/EC504/Desktop/期末大作业交付包_23级大数据�
               r"\《人工智能工具应用实践》期末大作业-23级大数据（数据管理方向）班.docx")
 
 
+def _cover_line(p, prefix, value):
+    """把封面某行的占位下划线替换成实际值，保留首段文字的字体格式。"""
+    import copy as _copy
+    if not p.runs:
+        p.add_run("")
+    head = p.runs[0]
+    for r in p.runs[1:]:
+        r._element.getparent().remove(r._element)
+    head.text = prefix
+    val = p.add_run(value)
+    if head._element.rPr is not None:
+        val._element.insert(0, _copy.deepcopy(head._element.rPr))
+
+
+def fill_cover(doc):
+    """填写封面：大作业名称 / 姓名 / 学号。指导教师留空由教师填写。"""
+    for p in doc.paragraphs[:25]:
+        t = p.text
+        if t.startswith("大作业名称："):
+            _cover_line(p, "大作业名称：", "题目A · 企业数据资产目录与质量巡检助手")
+        elif t.startswith("姓    名："):
+            _cover_line(p, "姓    名：", STUDENT_NAME)
+        elif t.startswith("学    号："):
+            _cover_line(p, "学    号：", STUDENT_ID)
+
+
 def fill_assignment(src_path, out_path):
     """把作业文档的题目A—题目B部分替换为题目A正文；封面、封面评分表与目录（sdt）均不动。"""
     doc = Document(str(src_path))
@@ -729,6 +768,7 @@ def fill_assignment(src_path, out_path):
                 continue
             body.remove(el)
 
+    fill_cover(doc)
     build_paper(doc)
     set_update_fields(doc)
     doc.save(str(out_path))
