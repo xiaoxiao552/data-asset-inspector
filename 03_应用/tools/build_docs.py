@@ -577,6 +577,9 @@ def build_gov(doc):
     body(doc, "纯标准库实现（csv / datetime / http.server），双击 03_应用/启动.bat 或 python run.py serve 启动，默认 127.0.0.1:8765；"
               "命令行 python run.py inspect --version v2 输出同一套结果；python run.py export 一键重出全部过程材料与图表。"
               "原始数据只读，清洗结果另存 01_数据/清洗后数据/，符合“不得修改原始文件”的边界。")
+    body(doc, "在线演示（提交用登录链接）：https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL ，"
+              "演示账号 admin / Dy2026#demo，复核账号 teacher / 同密码。该实例与本地版同源码、同数据、同规则，"
+              "登录后同样呈现六个页签；未登录访问数据接口返回 401，错误密码不通过，登录成功下发 HttpOnly 会话 Cookie。")
 
     heading(doc, "4  评估结果", 1)
     heading(doc, "4.1  总体质量分", 2)
