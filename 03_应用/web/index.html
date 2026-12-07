@@ -73,10 +73,12 @@ main{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .ledger td,.ledger th{white-space:nowrap}
+.ledger td.wrap{white-space:normal;min-width:150px;max-width:240px}
+.nw{white-space:nowrap}
 th{font-weight:600;color:var(--ink-2);font-size:12px;background:#fafbfd;position:sticky;top:0}
 tbody tr:hover{background:#f7faff}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--chip);color:#2b4a72;font-size:12px}
+.chip{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--chip);color:#2b4a72;font-size:12px;white-space:nowrap}
 .pill{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:600}
 .pill.high{background:#fdecea;color:var(--bad)}
 .pill.mid{background:#fff4e5;color:var(--warn)}
@@ -88,6 +90,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 input.search{padding:9px 12px;border:1px solid var(--line);border-radius:9px;min-width:260px;font-size:13px}
 .tbl-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tbl-wrap.auto{max-height:none}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(560px,92vw);background:#fff;border-left:1px solid var(--line);
   box-shadow:-8px 0 30px rgba(16,24,40,.12);transform:translateX(102%);transition:transform .22s ease;z-index:40;
   display:flex;flex-direction:column}
@@ -109,13 +112,13 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:9px;overflo
 <div id="login">
   <div class="login-card">
     <h1>企业数据资产目录与质量巡检助手</h1>
-    <div class="sub">云栖生活用品有限公司 · 数据治理项目 v1.2 · 离线单机版</div>
+    <div class="sub">云栖生活用品有限公司 · 数据治理项目 v1.2 · 本地离线运行 / 在线演示</div>
     <div class="field"><label>账号</label><input id="u" autocomplete="username" placeholder="请输入账号" /></div>
     <div class="field"><label>密码</label><input id="p" type="password" autocomplete="current-password" placeholder="请输入密码" /></div>
     <button class="btn" id="go" style="width:100%">登录</button>
     <div class="msg" id="m"></div>
     <div class="tip">演示账号：<code>admin</code> / <code>Dy2026#demo</code>；教师复核账号：<code>teacher</code> / 同密码。<br/>
-      说明：本工具按题目边界"单机离线运行"，账号仅用于作品访问控制，不涉及真实企业账号体系。</div>
+      说明：作品本身零第三方依赖，本地双击「启动.bat」即可完全离线运行；本在线实例仅作提交演示，账号只用于作品访问控制，不涉及真实企业账号体系。</div>
   </div>
 </div>
 
@@ -323,7 +326,7 @@ function renderRules(){
   const dims = ["全部", ...new Set(DATA.rules.map(r=>r.dimension))];
   const paint = (dim="全部") => {
     const rs = DATA.rules.filter(r => dim === "全部" || r.dimension === dim);
-    $("#ruleTable").innerHTML = `<div class="tbl-wrap"><table><thead><tr>
+    $("#ruleTable").innerHTML = `<div class="tbl-wrap auto"><table><thead><tr>
       <th>编号</th><th>维度</th><th>规则名称</th><th>判定条件</th><th>表</th><th>级别</th>
       <th class="num">命中</th><th class="num">适用</th><th class="num">通过率</th><th></th></tr></thead><tbody>
       ${rs.map(r=>`<tr><td>${esc(r.id)} ${r.version==='v2'?'<span class="pill new">v2新增</span>':''}</td><td><span class="chip">${esc(r.dimension)}</span></td>
@@ -403,7 +406,7 @@ function renderRecon(){
       <td>${esc(r.客户编号)||'<span class="ev-bad">空</span>'}</td><td>${esc(r.商品编号)}</td><td class="num">${esc(r.数量)}</td>
       <td class="num">${esc(r.实付金额)}</td><td class="num">${esc(r.期望实付)}</td><td class="num">${r.金额差异===0?'0.00':esc(r.金额差异)}</td>
       <td>${esc(r.渠道)}</td>${["空值","重复","孤儿外键","格式不一致","金额异常","时间倒挂"].map(k=>`<td>${r[k]?'<span class="pill high">是</span>':''}</td>`).join("")}
-      <td class="muted">${esc(r.备注)}</td></tr>`).join("")}
+      <td class="muted wrap">${esc(r.备注)}</td></tr>`).join("")}
     </tbody></table></div>
   </div>`;
 }
@@ -438,9 +441,9 @@ function renderDiff(){
     </div>
     <div class="card"><h2>表得分与维度变化</h2>
       <div class="tbl-wrap"><table><thead><tr><th>对象</th><th class="num">v1</th><th class="num">v2</th><th class="num">Δ</th></tr></thead><tbody>
-      ${DIFF.table_diff.map(x=>`<tr><td>表 ${esc(x.table)}</td><td class="num">${x.v1_score ?? '—'}</td><td class="num">${x.v2_score ?? '—'}</td>
+      ${DIFF.table_diff.map(x=>`<tr><td>表 ${esc(x.table)}</td><td class="num">${x.v1_score==null?'—':Number(x.v1_score).toFixed(2)}</td><td class="num">${x.v2_score==null?'—':Number(x.v2_score).toFixed(2)}</td>
         <td class="num">${x.v1_score&&x.v2_score?((x.v2_score-x.v1_score>0?'+':'')+(x.v2_score-x.v1_score).toFixed(2)):'新增'}</td></tr>`).join("")}
-      ${DIFF.dim_diff.map(x=>`<tr><td>维度 ${esc(x.dim)}</td><td class="num">${x.v1??'—'}</td><td class="num">${x.v2??'—'}</td>
+      ${DIFF.dim_diff.map(x=>`<tr><td>维度 ${esc(x.dim)}</td><td class="num">${x.v1==null?'—':Number(x.v1).toFixed(2)}</td><td class="num">${x.v2==null?'—':Number(x.v2).toFixed(2)}</td>
         <td class="num">${x.v1&&x.v2?((x.v2-x.v1>0?'+':'')+(x.v2-x.v1).toFixed(2)):'—'}</td></tr>`).join("")}
       </tbody></table></div>
     </div>
@@ -466,7 +469,7 @@ function renderDict(){
     <div class="tbl-wrap" style="max-height:620px"><table><thead><tr><th>表</th><th>字段</th><th>中文名</th><th>业务含义</th>
       <th>数据类型</th><th>取值/单位</th><th>必填</th><th>来源系统</th></tr></thead><tbody id="dtb">
     ${rows.map(r=>`<tr><td class="muted">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td>
-      <td class="muted">${esc(r[4])}</td><td class="muted">${esc(r[5])}</td><td>${esc(r[6]).includes("待确认")?'<span class="pill mid">待确认</span>':esc(r[6])}</td><td class="muted">${esc(r[7])}</td></tr>`).join("")}
+      <td class="muted nw">${esc(r[4])}</td><td class="muted">${esc(r[5])}</td><td class="nw">${esc(r[6]).includes("待确认")?'<span class="pill mid">待确认</span>':esc(r[6])}</td><td class="muted nw">${esc(r[7])}</td></tr>`).join("")}
     </tbody></table></div>
     <div class="muted" style="margin-top:8px">每行含义均有样本证据（见 06_过程/字段假设与证据.csv）；无法由数据证实的属性标注"待确认"。</div>
   </div>`;

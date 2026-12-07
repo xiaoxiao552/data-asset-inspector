@@ -77,7 +77,7 @@ def lineage(tables, version):
             if t not in tables:
                 continue
             meta = TABLE_META[t]
-            nf = len([r for r in dictionary.as_records() if r["表名"] == t])
+            nf = len([r for r in dictionary.records_for(version) if r["表名"] == t])
             table_nodes.append({"table": t, "domain": d["name"], "cn": meta["cn"],
                                 "system": meta["system"], "owner": meta["owner"],
                                 "grain": meta["grain"], "keys": meta["keys"],
@@ -97,7 +97,7 @@ def search(q, tables, version):
         blob = f"{t['table']} {t['cn']} {t['domain']} {t['grain']} {t['system']}".lower()
         if not q or q in blob:
             hits["tables"].append(t)
-    for r in dictionary.as_records():
+    for r in dictionary.records_for(version):
         if r["表名"] not in tables:
             continue
         blob = f"{r['表名']} {r['字段名']} {r['中文名称']} {r['业务含义']}".lower()
@@ -109,6 +109,6 @@ def search(q, tables, version):
 def summary(tables, version):
     lin = lineage(tables, version)
     return {"domains": len(lin["domains"]), "tables": len(lin["tables"]),
-            "fields": sum(len([r for r in dictionary.as_records() if r["表名"] == t["table"]])
+            "fields": sum(len([r for r in dictionary.records_for(version) if r["表名"] == t["table"]])
                           for t in lin["tables"]),
             "edges": len(lin["edges"]), "rows": sum(t["rows"] for t in lin["tables"])}

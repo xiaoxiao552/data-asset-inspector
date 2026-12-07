@@ -87,14 +87,22 @@ def as_records():
     return out
 
 
-def to_csv_rows(version="v2"):
-    """导出为报告/界面用的二维表（7 项属性 + 表名），v1 时剔除 v2 新增字段。"""
-    rows = []
+def records_for(version="v2"):
+    """按版本过滤后的字典记录（dict 形式）；v1 时剔除 v2 新增字段。
+
+    资产目录统计字段数必须走这里，否则 v1 会把 v2 新增字段也算进基线口径。
+    """
+    out = []
     for r in as_records():
         if version == "v1" and r["字段名"] in DICT_V2_ONLY.get(r["表名"], set()):
             continue
-        rows.append([r["表名"]] + [r[k] for k in DICT_COLUMNS])
-    return rows
+        out.append(r)
+    return out
+
+
+def to_csv_rows(version="v2"):
+    """导出为报告/界面用的二维表（7 项属性 + 表名），v1 时剔除 v2 新增字段。"""
+    return [[r["表名"]] + [r[k] for k in DICT_COLUMNS] for r in records_for(version)]
 
 
 def evidence_rows():
