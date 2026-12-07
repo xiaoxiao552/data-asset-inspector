@@ -1,0 +1,1497 @@
+{
+ "v1": {
+  "overall": 91.68,
+  "dim": {
+   "完整性": 87.02,
+   "唯一性": 99.04,
+   "有效性": 82.64,
+   "一致性": 94.89,
+   "参照完整性": 96.97,
+   "及时性": 98.18
+  },
+  "table": {
+   "orders": 71.53,
+   "customers": 95.44,
+   "products": 94.25
+  },
+  "rules": {
+   "R01": {
+    "name": "订单客户编号缺失",
+    "hits": 1020,
+    "base": 25997,
+    "score": 96.08
+   },
+   "R02": {
+    "name": "订单成本金额缺失",
+    "hits": 1327,
+    "base": 25997,
+    "score": 94.9
+   },
+   "R03": {
+    "name": "客户手机号缺失",
+    "hits": 114,
+    "base": 2500,
+    "score": 95.44
+   },
+   "R04": {
+    "name": "订单行重复",
+    "hits": 250,
+    "base": 25997,
+    "score": 99.04
+   },
+   "R05": {
+    "name": "主数据主键唯一性",
+    "hits": 0,
+    "base": 2900,
+    "score": 100.0
+   },
+   "R06": {
+    "name": "购买数量非正整数",
+    "hits": 522,
+    "base": 25997,
+    "score": 97.99
+   },
+   "R07": {
+    "name": "折扣率越界",
+    "hits": 410,
+    "base": 25997,
+    "score": 98.42
+   },
+   "R08": {
+    "name": "渠道取值不规范",
+    "hits": 1073,
+    "base": 25997,
+    "score": 95.87
+   },
+   "R09": {
+    "name": "商品品类写法不规范",
+    "hits": 23,
+    "base": 400,
+    "score": 94.25
+   },
+   "R10": {
+    "name": "门店编号越界",
+    "hits": 176,
+    "base": 25997,
+    "score": 99.32
+   },
+   "R11": {
+    "name": "实付金额非正",
+    "hits": 1176,
+    "base": 25997,
+    "score": 95.48
+   },
+   "R12": {
+    "name": "金额勾稽失衡",
+    "hits": 388,
+    "base": 25997,
+    "score": 98.51
+   },
+   "R13": {
+    "name": "渠道与门店矛盾",
+    "hits": 166,
+    "base": 25997,
+    "score": 99.36
+   },
+   "R14": {
+    "name": "客户编号孤儿",
+    "hits": 277,
+    "base": 25997,
+    "score": 98.93
+   },
+   "R15": {
+    "name": "商品编号孤儿",
+    "hits": 515,
+    "base": 25997,
+    "score": 98.02
+   },
+   "R16": {
+    "name": "记录创建早于下单（时间倒挂）",
+    "hits": 282,
+    "base": 25997,
+    "score": 98.92
+   },
+   "R17": {
+    "name": "下单日期晚于数据截止日",
+    "hits": 195,
+    "base": 25997,
+    "score": 99.25
+   },
+   "R26": {
+    "name": "下单日期写法不统一",
+    "hits": 792,
+    "base": 25997,
+    "score": 96.95
+   }
+  },
+  "defects": {
+   "by_dim": {
+    "唯一性": 250,
+    "参照完整性": 777,
+    "有效性": 2157,
+    "一致性": 982,
+    "完整性": 2210,
+    "及时性": 368
+   },
+   "union_rows": 6744,
+   "total_rows": 28897,
+   "rate": 23.34
+  },
+  "sensitivity": [
+   {
+    "dim": "完整性",
+    "delta": "+10pp",
+    "new_weight": 35.0,
+    "score": 91.06,
+    "change": -0.62,
+    "weights_after": {
+     "完整性": 35.0,
+     "唯一性": 17.3,
+     "有效性": 17.3,
+     "一致性": 17.3,
+     "参照完整性": 8.7,
+     "及时性": 4.3
+    }
+   },
+   {
+    "dim": "完整性",
+    "delta": "-10pp",
+    "new_weight": 15.0,
+    "score": 92.3,
+    "change": 0.62,
+    "weights_after": {
+     "完整性": 15.0,
+     "唯一性": 22.7,
+     "有效性": 22.7,
+     "一致性": 22.7,
+     "参照完整性": 11.3,
+     "及时性": 5.7
+    }
+   },
+   {
+    "dim": "唯一性",
+    "delta": "+10pp",
+    "new_weight": 30.0,
+    "score": 92.6,
+    "change": 0.92,
+    "weights_after": {
+     "唯一性": 30.0,
+     "完整性": 21.9,
+     "有效性": 17.5,
+     "一致性": 17.5,
+     "参照完整性": 8.8,
+     "及时性": 4.4
+    }
+   },
+   {
+    "dim": "唯一性",
+    "delta": "-10pp",
+    "new_weight": 10.0,
+    "score": 90.76,
+    "change": -0.92,
+    "weights_after": {
+     "唯一性": 10.0,
+     "完整性": 28.1,
+     "有效性": 22.5,
+     "一致性": 22.5,
+     "参照完整性": 11.2,
+     "及时性": 5.6
+    }
+   },
+   {
+    "dim": "有效性",
+    "delta": "+10pp",
+    "new_weight": 30.0,
+    "score": 90.55,
+    "change": -1.13,
+    "weights_after": {
+     "有效性": 30.0,
+     "完整性": 21.9,
+     "唯一性": 17.5,
+     "一致性": 17.5,
+     "参照完整性": 8.8,
+     "及时性": 4.4
+    }
+   },
+   {
+    "dim": "有效性",
+    "delta": "-10pp",
+    "new_weight": 10.0,
+    "score": 92.81,
+    "change": 1.13,
+    "weights_after": {
+     "有效性": 10.0,
+     "完整性": 28.1,
+     "唯一性": 22.5,
+     "一致性": 22.5,
+     "参照完整性": 11.2,
+     "及时性": 5.6
+    }
+   },
+   {
+    "dim": "一致性",
+    "delta": "+10pp",
+    "new_weight": 30.0,
+    "score": 92.08,
+    "change": 0.4,
+    "weights_after": {
+     "一致性": 30.0,
+     "完整性": 21.9,
+     "唯一性": 17.5,
+     "有效性": 17.5,
+     "参照完整性": 8.8,
+     "及时性": 4.4
+    }
+   },
+   {
+    "dim": "一致性",
+    "delta": "-10pp",
+    "new_weight": 10.0,
+    "score": 91.27,
+    "change": -0.41,
+    "weights_after": {
+     "一致性": 10.0,
+     "完整性": 28.1,
+     "唯一性": 22.5,
+     "有效性": 22.5,
+     "参照完整性": 11.2,
+     "及时性": 5.6
+    }
+   },
+   {
+    "dim": "参照完整性",
+    "delta": "+10pp",
+    "new_weight": 20.0,
+    "score": 92.26,
+    "change": 0.58,
+    "weights_after": {
+     "参照完整性": 20.0,
+     "完整性": 22.2,
+     "唯一性": 17.8,
+     "有效性": 17.8,
+     "一致性": 17.8,
+     "及时性": 4.4
+    }
+   },
+   {
+    "dim": "参照完整性",
+    "delta": "-10pp",
+    "new_weight": 0.0,
+    "score": 91.09,
+    "change": -0.59,
+    "weights_after": {
+     "参照完整性": 0.0,
+     "完整性": 27.8,
+     "唯一性": 22.2,
+     "有效性": 22.2,
+     "一致性": 22.2,
+     "及时性": 5.6
+    }
+   },
+   {
+    "dim": "及时性",
+    "delta": "+10pp",
+    "new_weight": 15.0,
+    "score": 92.36,
+    "change": 0.68,
+    "weights_after": {
+     "及时性": 15.0,
+     "完整性": 22.4,
+     "唯一性": 17.9,
+     "有效性": 17.9,
+     "一致性": 17.9,
+     "参照完整性": 8.9
+    }
+   }
+  ]
+ },
+ "v2": {
+  "overall": 89.52,
+  "dim": {
+   "完整性": 87.02,
+   "唯一性": 99.04,
+   "有效性": 81.89,
+   "一致性": 90.11,
+   "参照完整性": 89.7,
+   "及时性": 91.83
+  },
+  "table": {
+   "orders": 74.58,
+   "customers": 95.44,
+   "products": 94.25,
+   "refunds": 78.08
+  },
+  "rules": {
+   "R01": {
+    "name": "订单客户编号缺失",
+    "hits": 1020,
+    "base": 25997,
+    "score": 96.08
+   },
+   "R02": {
+    "name": "订单成本金额缺失",
+    "hits": 1327,
+    "base": 25997,
+    "score": 94.9
+   },
+   "R03": {
+    "name": "客户手机号缺失",
+    "hits": 114,
+    "base": 2500,
+    "score": 95.44
+   },
+   "R04": {
+    "name": "订单行重复",
+    "hits": 250,
+    "base": 25997,
+    "score": 99.04
+   },
+   "R05": {
+    "name": "主数据主键唯一性",
+    "hits": 0,
+    "base": 2900,
+    "score": 100.0
+   },
+   "R06": {
+    "name": "购买数量非正整数",
+    "hits": 522,
+    "base": 25997,
+    "score": 97.99
+   },
+   "R07": {
+    "name": "折扣率越界",
+    "hits": 410,
+    "base": 25997,
+    "score": 98.42
+   },
+   "R08": {
+    "name": "渠道取值不规范",
+    "hits": 0,
+    "base": 25997,
+    "score": 100.0
+   },
+   "R09": {
+    "name": "商品品类写法不规范",
+    "hits": 23,
+    "base": 400,
+    "score": 94.25
+   },
+   "R10": {
+    "name": "门店编号越界",
+    "hits": 176,
+    "base": 25997,
+    "score": 99.32
+   },
+   "R11": {
+    "name": "实付金额非正",
+    "hits": 1176,
+    "base": 25997,
+    "score": 95.48
+   },
+   "R12": {
+    "name": "金额勾稽失衡",
+    "hits": 388,
+    "base": 25997,
+    "score": 98.51
+   },
+   "R13": {
+    "name": "渠道与门店矛盾",
+    "hits": 176,
+    "base": 25997,
+    "score": 99.32
+   },
+   "R14": {
+    "name": "客户编号孤儿",
+    "hits": 277,
+    "base": 25997,
+    "score": 98.93
+   },
+   "R15": {
+    "name": "商品编号孤儿",
+    "hits": 515,
+    "base": 25997,
+    "score": 98.02
+   },
+   "R16": {
+    "name": "记录创建早于下单（时间倒挂）",
+    "hits": 282,
+    "base": 25997,
+    "score": 98.92
+   },
+   "R17": {
+    "name": "下单日期晚于数据截止日",
+    "hits": 195,
+    "base": 25997,
+    "score": 99.25
+   },
+   "R26": {
+    "name": "下单日期写法不统一",
+    "hits": 792,
+    "base": 25997,
+    "score": 96.95
+   },
+   "R18": {
+    "name": "退款无法关联订单行",
+    "hits": 15,
+    "base": 200,
+    "score": 92.5
+   },
+   "R19": {
+    "name": "退款金额超过实付",
+    "hits": 10,
+    "base": 200,
+    "score": 95.0
+   },
+   "R20": {
+    "name": "退款金额非正",
+    "hits": 10,
+    "base": 200,
+    "score": 95.0
+   },
+   "R21": {
+    "name": "退款早于下单",
+    "hits": 1,
+    "base": 200,
+    "score": 99.5
+   },
+   "R22": {
+    "name": "退款晚于数据截止日",
+    "hits": 12,
+    "base": 200,
+    "score": 94.0
+   },
+   "R25": {
+    "name": "黑名单枚举非法",
+    "hits": 0,
+    "base": 2500,
+    "score": 100.0
+   }
+  },
+  "defects": {
+   "by_dim": {
+    "唯一性": 250,
+    "参照完整性": 792,
+    "有效性": 1306,
+    "一致性": 1005,
+    "完整性": 2210,
+    "及时性": 392
+   },
+   "union_rows": 5955,
+   "total_rows": 29097,
+   "rate": 20.47
+  }
+ },
+ "profile": {
+  "overview": [
+   {
+    "table": "products",
+    "rows": 400,
+    "cols": 8,
+    "grain": "一行一个 SKU（商品）",
+    "candidate_keys": "product_id",
+    "distinct": 400,
+    "dup_rows": 0,
+    "max_repeat": 1,
+    "source": "商品中心导出"
+   },
+   {
+    "table": "customers",
+    "rows": 2500,
+    "cols": 9,
+    "grain": "一行一个客户",
+    "candidate_keys": "customer_id",
+    "distinct": 2500,
+    "dup_rows": 0,
+    "max_repeat": 1,
+    "source": "CRM 导出"
+   },
+   {
+    "table": "orders",
+    "rows": 25997,
+    "cols": 14,
+    "grain": "一行一个订单行（同一 order_id 可多行）",
+    "candidate_keys": "order_id+line_no",
+    "distinct": 25747,
+    "dup_rows": 250,
+    "max_repeat": 2,
+    "source": "交易系统导出"
+   }
+  ],
+  "nulls": {
+   "products": [
+    {
+     "field": "products.product_id",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.product_name",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.category",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.unit_price",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.cost_price",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.status",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.created_at",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "products.updated_at",
+     "missing": 0,
+     "rate": 0.0
+    }
+   ],
+   "customers": [
+    {
+     "field": "customers.customer_id",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "customers.customer_name",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "customers.gender",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "customers.phone",
+     "missing": 114,
+     "rate": 4.56
+    },
+    {
+     "field": "customers.email",
+     "missing": 716,
+     "rate": 28.64
+    },
+    {
+     "field": "customers.city",
+     "missing": 61,
+     "rate": 2.44
+    },
+    {
+     "field": "customers.register_date",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "customers.member_level",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "customers.birthday",
+     "missing": 0,
+     "rate": 0.0
+    }
+   ],
+   "orders": [
+    {
+     "field": "orders.order_id",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.line_no",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.order_date",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.customer_id",
+     "missing": 1020,
+     "rate": 3.92
+    },
+    {
+     "field": "orders.product_id",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.quantity",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.unit_price",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.discount_rate",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.pay_amount",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.cost_amount",
+     "missing": 1327,
+     "rate": 5.1
+    },
+    {
+     "field": "orders.channel",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.store_id",
+     "missing": 18153,
+     "rate": 69.83
+    },
+    {
+     "field": "orders.order_status",
+     "missing": 0,
+     "rate": 0.0
+    },
+    {
+     "field": "orders.created_at",
+     "missing": 0,
+     "rate": 0.0
+    }
+   ]
+  },
+  "enums": {
+   "orders.channel": [
+    [
+     "线上",
+     10351
+    ],
+    [
+     "线下",
+     7404
+    ],
+    [
+     "小程序",
+     5941
+    ],
+    [
+     "电商",
+     1228
+    ],
+    [
+     "线上商城",
+     809
+    ],
+    [
+     "OFFLINE",
+     264
+    ]
+   ],
+   "orders.order_status": [
+    [
+     "已完成",
+     21266
+    ],
+    [
+     "已退款",
+     2030
+    ],
+    [
+     "待支付",
+     1375
+    ],
+    [
+     "已取消",
+     1326
+    ]
+   ],
+   "orders.store_id": [
+    [
+     "·空",
+     18153
+    ],
+    [
+     "S02",
+     1323
+    ],
+    [
+     "S01",
+     1318
+    ],
+    [
+     "S06",
+     1280
+    ],
+    [
+     "S05",
+     1272
+    ],
+    [
+     "S04",
+     1242
+    ],
+    [
+     "S03",
+     1233
+    ],
+    [
+     "S99",
+     176
+    ]
+   ],
+   "products.status": [
+    [
+     "在售",
+     322
+    ],
+    [
+     "停售",
+     44
+    ],
+    [
+     "缺货",
+     34
+    ]
+   ],
+   "products.category": [
+    [
+     "家居纺织",
+     59
+    ],
+    [
+     "个护清洁",
+     57
+    ],
+    [
+     "运动户外",
+     47
+    ],
+    [
+     "文具办公",
+     46
+    ],
+    [
+     "食品饮料",
+     46
+    ],
+    [
+     "厨房用品",
+     41
+    ],
+    [
+     "家用电器",
+     41
+    ],
+    [
+     "数码配件",
+     40
+    ],
+    [
+     "Food & Beverage",
+     4
+    ],
+    [
+     "Home Textile",
+     4
+    ],
+    [
+     "Personal Care",
+     4
+    ],
+    [
+     "Digital",
+     2
+    ],
+    [
+     "Kitchen",
+     2
+    ],
+    [
+     "Sports",
+     2
+    ],
+    [
+     "家电",
+     2
+    ],
+    [
+     "Stationery",
+     2
+    ],
+    [
+     "Home Appliance",
+     1
+    ]
+   ],
+   "customers.gender": [
+    [
+     "女",
+     1244
+    ],
+    [
+     "男",
+     1214
+    ],
+    [
+     "未知",
+     42
+    ]
+   ],
+   "customers.member_level": [
+    [
+     "金卡",
+     639
+    ],
+    [
+     "铂金",
+     632
+    ],
+    [
+     "普通",
+     624
+    ],
+    [
+     "银卡",
+     605
+    ]
+   ]
+  },
+  "date_formats": {
+   "orders.order_date": [
+    {
+     "format": "YYYY-MM-DD",
+     "count": 25205
+    },
+    {
+     "format": "YYYY/MM/DD",
+     "count": 345
+    },
+    {
+     "format": "YYYY.MM.DD",
+     "count": 249
+    },
+    {
+     "format": "YYYY年MM月DD日",
+     "count": 115
+    },
+    {
+     "format": "DD/MM/YYYY",
+     "count": 83
+    }
+   ],
+   "customers.register_date": [
+    {
+     "format": "YYYY-MM-DD",
+     "count": 1817
+    },
+    {
+     "format": "YYYY/MM/DD",
+     "count": 297
+    },
+    {
+     "format": "YYYY.MM.DD",
+     "count": 210
+    },
+    {
+     "format": "YYYY年MM月DD日",
+     "count": 105
+    },
+    {
+     "format": "DD/MM/YYYY",
+     "count": 71
+    }
+   ],
+   "customers.birthday": [
+    {
+     "format": "YYYY-MM-DD",
+     "count": 1784
+    },
+    {
+     "format": "YYYY/MM/DD",
+     "count": 295
+    },
+    {
+     "format": "YYYY.MM.DD",
+     "count": 234
+    },
+    {
+     "format": "YYYY年MM月DD日",
+     "count": 109
+    },
+    {
+     "format": "DD/MM/YYYY",
+     "count": 78
+    }
+   ],
+   "products.created_at": [
+    {
+     "format": "YYYY-MM-DD",
+     "count": 400
+    }
+   ]
+  },
+  "referential": {
+   "customer_orphan": 277,
+   "customer_null": 1020,
+   "product_orphan": 515,
+   "customer_orphan_values": {
+    "C99999": 277
+   },
+   "product_orphan_examples": [
+    {
+     "row_no": 144,
+     "key": "O202510035/1",
+     "value": "P9999"
+    },
+    {
+     "row_no": 224,
+     "key": "O202607121/2",
+     "value": "P9999"
+    },
+    {
+     "row_no": 248,
+     "key": "O202614999/1",
+     "value": "P9999"
+    },
+    {
+     "row_no": 353,
+     "key": "O202600236/1",
+     "value": "P9999"
+    },
+    {
+     "row_no": 400,
+     "key": "O202502468/1",
+     "value": "P9999"
+    }
+   ]
+  },
+  "amount": {
+   "checked": 25997,
+   "mismatch": 388,
+   "examples": [
+    {
+     "row_no": 78,
+     "key": "O202503109/2",
+     "expected": 2496.68,
+     "actual": 2078.87,
+     "diff": -417.81
+    },
+    {
+     "row_no": 85,
+     "key": "O202608129/1",
+     "expected": 1030.43,
+     "actual": 999.41,
+     "diff": -31.02
+    },
+    {
+     "row_no": 168,
+     "key": "O202513256/1",
+     "expected": 5957.14,
+     "actual": 5987.13,
+     "diff": 29.99
+    },
+    {
+     "row_no": 209,
+     "key": "O202510778/1",
+     "expected": 6741.58,
+     "actual": 7783.08,
+     "diff": 1041.5
+    },
+    {
+     "row_no": 254,
+     "key": "O202507172/3",
+     "expected": 2029.36,
+     "actual": 2370.26,
+     "diff": 340.9
+    },
+    {
+     "row_no": 354,
+     "key": "O202617010/1",
+     "expected": 8112.12,
+     "actual": 7116.05,
+     "diff": -996.07
+    },
+    {
+     "row_no": 508,
+     "key": "O202605143/1",
+     "expected": 1638.39,
+     "actual": 1653.91,
+     "diff": 15.52
+    },
+    {
+     "row_no": 538,
+     "key": "O202605357/1",
+     "expected": 944.53,
+     "actual": 1045.11,
+     "diff": 100.58
+    }
+   ]
+  },
+  "cost": {
+   "checked": 24184,
+   "mismatch": 0,
+   "examples": []
+  },
+  "dates": {
+   "orders.order_date": {
+    "min": "2025-01-01",
+    "max": "2027-06-28",
+    "unparsed": 0
+   },
+   "orders.created_at": {
+    "min": "2024-12-30",
+    "max": "2027-06-28",
+    "unparsed": 0
+   },
+   "customers.register_date": {
+    "min": "2023-01-02",
+    "max": "2026-10-31",
+    "unparsed": 0
+   },
+   "customers.birthday": {
+    "min": "1960-01-02",
+    "max": "2005-12-29",
+    "unparsed": 0
+   },
+   "products.created_at": {
+    "min": "2022-01-11",
+    "max": "2025-12-28",
+    "unparsed": 0
+   }
+  }
+ },
+ "reconcile": {
+  "summary": {
+   "rows": 40,
+   "types": 6,
+   "human_total": 11,
+   "machine_total": 11,
+   "hit_total": 11,
+   "miss_total": 0,
+   "false_total": 0,
+   "agree": 100.0,
+   "precision": 100.0,
+   "recall": 100.0
+  },
+  "by_type": {
+   "空值": {
+    "human": 4,
+    "machine": 4,
+    "hit": 4,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   },
+   "重复": {
+    "human": 0,
+    "machine": 0,
+    "hit": 0,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   },
+   "孤儿外键": {
+    "human": 0,
+    "machine": 0,
+    "hit": 0,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   },
+   "格式不一致": {
+    "human": 5,
+    "machine": 5,
+    "hit": 5,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   },
+   "金额异常": {
+    "human": 2,
+    "machine": 2,
+    "hit": 2,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   },
+   "时间倒挂": {
+    "human": 0,
+    "machine": 0,
+    "hit": 0,
+    "miss": 0,
+    "false": 0,
+    "agree": 100.0
+   }
+  }
+ },
+ "diff": {
+  "rule_diff": [
+   {
+    "id": "R01",
+    "name": "订单客户编号缺失",
+    "dim": "完整性",
+    "v1_hits": 1020,
+    "v2_hits": 1020,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R02",
+    "name": "订单成本金额缺失",
+    "dim": "完整性",
+    "v1_hits": 1327,
+    "v2_hits": 1327,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R03",
+    "name": "客户手机号缺失",
+    "dim": "完整性",
+    "v1_hits": 114,
+    "v2_hits": 114,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R04",
+    "name": "订单行重复",
+    "dim": "唯一性",
+    "v1_hits": 250,
+    "v2_hits": 250,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R05",
+    "name": "主数据主键唯一性",
+    "dim": "唯一性",
+    "v1_hits": 0,
+    "v2_hits": 0,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R06",
+    "name": "购买数量非正整数",
+    "dim": "有效性",
+    "v1_hits": 522,
+    "v2_hits": 522,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R07",
+    "name": "折扣率越界",
+    "dim": "有效性",
+    "v1_hits": 410,
+    "v2_hits": 410,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R08",
+    "name": "渠道取值不规范",
+    "dim": "有效性",
+    "v1_hits": 1073,
+    "v2_hits": 0,
+    "delta": -1073,
+    "new_in_v2": false
+   },
+   {
+    "id": "R09",
+    "name": "商品品类写法不规范",
+    "dim": "有效性",
+    "v1_hits": 23,
+    "v2_hits": 23,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R10",
+    "name": "门店编号越界",
+    "dim": "有效性",
+    "v1_hits": 176,
+    "v2_hits": 176,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R11",
+    "name": "实付金额非正",
+    "dim": "有效性",
+    "v1_hits": 1176,
+    "v2_hits": 1176,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R12",
+    "name": "金额勾稽失衡",
+    "dim": "一致性",
+    "v1_hits": 388,
+    "v2_hits": 388,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R13",
+    "name": "渠道与门店矛盾",
+    "dim": "一致性",
+    "v1_hits": 166,
+    "v2_hits": 176,
+    "delta": 10,
+    "new_in_v2": false
+   },
+   {
+    "id": "R14",
+    "name": "客户编号孤儿",
+    "dim": "参照完整性",
+    "v1_hits": 277,
+    "v2_hits": 277,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R15",
+    "name": "商品编号孤儿",
+    "dim": "参照完整性",
+    "v1_hits": 515,
+    "v2_hits": 515,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R16",
+    "name": "记录创建早于下单（时间倒挂）",
+    "dim": "及时性",
+    "v1_hits": 282,
+    "v2_hits": 282,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R17",
+    "name": "下单日期晚于数据截止日",
+    "dim": "及时性",
+    "v1_hits": 195,
+    "v2_hits": 195,
+    "delta": 0,
+    "new_in_v2": false
+   },
+   {
+    "id": "R18",
+    "name": "退款无法关联订单行",
+    "dim": "参照完整性",
+    "v1_hits": null,
+    "v2_hits": 15,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R19",
+    "name": "退款金额超过实付",
+    "dim": "一致性",
+    "v1_hits": null,
+    "v2_hits": 10,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R20",
+    "name": "退款金额非正",
+    "dim": "有效性",
+    "v1_hits": null,
+    "v2_hits": 10,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R21",
+    "name": "退款早于下单",
+    "dim": "及时性",
+    "v1_hits": null,
+    "v2_hits": 1,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R22",
+    "name": "退款晚于数据截止日",
+    "dim": "及时性",
+    "v1_hits": null,
+    "v2_hits": 12,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R25",
+    "name": "黑名单枚举非法",
+    "dim": "有效性",
+    "v1_hits": null,
+    "v2_hits": 0,
+    "delta": null,
+    "new_in_v2": true
+   },
+   {
+    "id": "R26",
+    "name": "下单日期写法不统一",
+    "dim": "一致性",
+    "v1_hits": 792,
+    "v2_hits": 792,
+    "delta": 0,
+    "new_in_v2": false
+   }
+  ],
+  "table_diff": [
+   {
+    "table": "customers",
+    "v1_score": 95.44,
+    "v2_score": 95.44,
+    "v1_hits": 114,
+    "v2_hits": 114
+   },
+   {
+    "table": "orders",
+    "v1_score": 71.53,
+    "v2_score": 74.58,
+    "v1_hits": 8569,
+    "v2_hits": 7506
+   },
+   {
+    "table": "products",
+    "v1_score": 94.25,
+    "v2_score": 94.25,
+    "v1_hits": 23,
+    "v2_hits": 23
+   },
+   {
+    "table": "refunds",
+    "v1_score": null,
+    "v2_score": 78.08,
+    "v1_hits": null,
+    "v2_hits": 48
+   }
+  ],
+  "dim_diff": [
+   {
+    "dim": "完整性",
+    "v1": 87.02,
+    "v2": 87.02
+   },
+   {
+    "dim": "唯一性",
+    "v1": 99.04,
+    "v2": 99.04
+   },
+   {
+    "dim": "有效性",
+    "v1": 82.64,
+    "v2": 81.89
+   },
+   {
+    "dim": "一致性",
+    "v1": 94.89,
+    "v2": 90.11
+   },
+   {
+    "dim": "参照完整性",
+    "v1": 96.97,
+    "v2": 89.7
+   },
+   {
+    "dim": "及时性",
+    "v1": 98.18,
+    "v2": 91.83
+   }
+  ],
+  "overall": {
+   "v1": 91.68,
+   "v2": 89.52
+  },
+  "channel": {
+   "map": {
+    "线上": "线上",
+    "线上商城": "线上",
+    "线下": "线下",
+    "OFFLINE": "线下",
+    "小程序": "小程序",
+    "电商": "电商"
+   },
+   "before": {
+    "电商": 1228,
+    "线上": 10351,
+    "小程序": 5941,
+    "线下": 7404,
+    "线上商城": 809,
+    "OFFLINE": 264
+   },
+   "after": {
+    "电商": 1228,
+    "线上": 11160,
+    "小程序": 5941,
+    "线下": 7668
+   },
+   "moved": {
+    "线上商城->线上": 809,
+    "OFFLINE->线下": 264
+   },
+   "moved_total": 1073
+  }
+ },
+ "channel_map": {
+  "map": {
+   "线上": "线上",
+   "线上商城": "线上",
+   "线下": "线下",
+   "OFFLINE": "线下",
+   "小程序": "小程序",
+   "电商": "电商"
+  },
+  "before": {
+   "电商": 1228,
+   "线上": 10351,
+   "小程序": 5941,
+   "线下": 7404,
+   "线上商城": 809,
+   "OFFLINE": 264
+  },
+  "after": {
+   "电商": 1228,
+   "线上": 11160,
+   "小程序": 5941,
+   "线下": 7668
+  },
+  "moved": {
+   "线上商城->线上": 809,
+   "OFFLINE->线下": 264
+  },
+  "moved_total": 1073
+ },
+ "meta": {
+  "version": "v1",
+  "seed": 20261015,
+  "cutoff": "2026-11-30",
+  "rule_count": 18
+ }
+}

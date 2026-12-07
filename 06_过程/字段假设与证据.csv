@@ -1,0 +1,9 @@
+﻿字段,假设与证据,证据行号
+orders.pay_amount,"25,609/25,997 行满足 pay=unit_price×quantity×(1-discount_rate)（容差 0.05 元），差额随单价与数量成比例浮动 → 判定为行级实付、折扣已在行内扣减、不含固定运费","1,3,84,167"
+orders.discount_rate,0.16 的行 pay=219.1×3×(1-0.16)=552.13，与 0.16 为'优惠比例'一致（即 84 折），不是'0.16 表示 16 折',"1,521"
+orders.cost_amount,"24,184 个非空行全部满足 cost_amount=products.cost_price×quantity（0 例偏差）→ 标准成本结转口径","1,2,77"
+orders.order_id,"18,000 个不同 order_id 对应 25,997 行 → order_id 非唯一，line_no 为行号","1,2,3"
+orders.channel,实际 6 种写法：线上/线下/小程序/电商/线上商城/OFFLINE → 运营'只有三种'说法不成立,"1,2,84"
+customers.register_date,实际 5 种写法（ISO 1817、斜杠 297、点号 210、日月年 71、中文 中文年月日）→ '格式统一'说法不成立,"1,2,3,4"
+orders.store_id,"18,153 行为空；线下订单 7,404 行均有门店；线上/小程序/电商有 440 行填了门店 → 线上门店应为空的规则成立","1,2"
+orders.quantity,存在 0 与负数（255 行为负），负数量行同时出现负 pay_amount → 判定为退货冲销而非缺失,"37,45"

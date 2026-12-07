@@ -1,0 +1,12 @@
+{
+ "rows": 40,
+ "types": 6,
+ "human_total": 11,
+ "machine_total": 11,
+ "hit_total": 11,
+ "miss_total": 0,
+ "false_total": 0,
+ "agree": 100.0,
+ "precision": 100.0,
+ "recall": 100.0
+}

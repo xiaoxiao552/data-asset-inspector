@@ -1,0 +1,561 @@
+{
+ "counts": {
+  "products": 400,
+  "customers": 2500,
+  "orders": 25997,
+  "refunds": 200,
+  "customers_v2": 2500
+ },
+ "nulls": {
+  "products": {
+   "product_id": [
+    0,
+    0.0
+   ],
+   "product_name": [
+    0,
+    0.0
+   ],
+   "category": [
+    0,
+    0.0
+   ],
+   "unit_price": [
+    0,
+    0.0
+   ],
+   "cost_price": [
+    0,
+    0.0
+   ],
+   "status": [
+    0,
+    0.0
+   ],
+   "created_at": [
+    0,
+    0.0
+   ],
+   "updated_at": [
+    0,
+    0.0
+   ]
+  },
+  "customers": {
+   "customer_id": [
+    0,
+    0.0
+   ],
+   "customer_name": [
+    0,
+    0.0
+   ],
+   "gender": [
+    0,
+    0.0
+   ],
+   "phone": [
+    114,
+    4.56
+   ],
+   "email": [
+    716,
+    28.64
+   ],
+   "city": [
+    61,
+    2.44
+   ],
+   "register_date": [
+    0,
+    0.0
+   ],
+   "member_level": [
+    0,
+    0.0
+   ],
+   "birthday": [
+    0,
+    0.0
+   ]
+  },
+  "orders": {
+   "order_id": [
+    0,
+    0.0
+   ],
+   "line_no": [
+    0,
+    0.0
+   ],
+   "order_date": [
+    0,
+    0.0
+   ],
+   "customer_id": [
+    1020,
+    3.92
+   ],
+   "product_id": [
+    0,
+    0.0
+   ],
+   "quantity": [
+    0,
+    0.0
+   ],
+   "unit_price": [
+    0,
+    0.0
+   ],
+   "discount_rate": [
+    0,
+    0.0
+   ],
+   "pay_amount": [
+    0,
+    0.0
+   ],
+   "cost_amount": [
+    1327,
+    5.1
+   ],
+   "channel": [
+    0,
+    0.0
+   ],
+   "store_id": [
+    18153,
+    69.83
+   ],
+   "order_status": [
+    0,
+    0.0
+   ],
+   "created_at": [
+    0,
+    0.0
+   ]
+  },
+  "refunds": {
+   "refund_id": [
+    0,
+    0.0
+   ],
+   "order_id": [
+    0,
+    0.0
+   ],
+   "line_no": [
+    0,
+    0.0
+   ],
+   "refund_date": [
+    0,
+    0.0
+   ],
+   "refund_amount": [
+    0,
+    0.0
+   ],
+   "refund_reason": [
+    0,
+    0.0
+   ]
+  }
+ },
+ "pk": {
+  "products.product_id": 0,
+  "customers.customer_id": 0,
+  "orders.order_id": 7997,
+  "orders.order_id+line_no": 250
+ },
+ "orders_unique_orders": 18000,
+ "full_row_dup": 250,
+ "enum": {
+  "orders.channel": {
+   "线上": 10351,
+   "线下": 7404,
+   "小程序": 5941,
+   "电商": 1228,
+   "线上商城": 809,
+   "OFFLINE": 264
+  },
+  "orders.order_status": {
+   "已完成": 21266,
+   "已退款": 2030,
+   "待支付": 1375,
+   "已取消": 1326
+  },
+  "orders.store_id": {
+   "": 18153,
+   "S02": 1323,
+   "S01": 1318,
+   "S06": 1280,
+   "S05": 1272,
+   "S04": 1242,
+   "S03": 1233,
+   "S99": 176
+  },
+  "products.status": {
+   "在售": 322,
+   "停售": 44,
+   "缺货": 34
+  },
+  "products.category": {
+   "家居纺织": 59,
+   "个护清洁": 57,
+   "运动户外": 47,
+   "文具办公": 46,
+   "食品饮料": 46,
+   "厨房用品": 41,
+   "家用电器": 41,
+   "数码配件": 40,
+   "Food & Beverage": 4,
+   "Home Textile": 4,
+   "Personal Care": 4,
+   "Digital": 2,
+   "Kitchen": 2,
+   "Sports": 2,
+   "家电": 2,
+   "Stationery": 2,
+   "Home Appliance": 1
+  },
+  "customers.gender": {
+   "女": 1244,
+   "男": 1214,
+   "未知": 42
+  },
+  "customers.member_level": {
+   "金卡": 639,
+   "铂金": 632,
+   "普通": 624,
+   "银卡": 605
+  },
+  "customers.city": {
+   "南京": 271,
+   "嘉兴": 252,
+   "常州": 249,
+   "合肥": 247,
+   "苏州": 246,
+   "宁波": 245,
+   "杭州": 244,
+   "上海": 237,
+   "无锡": 235,
+   "温州": 213,
+   "": 61
+  },
+  "v2c.is_blacklist": {
+   "否": 2432,
+   "是": 68
+  },
+  "v2c.prefer_channel": {
+   "": 898,
+   "线下": 405,
+   "线上": 400,
+   "小程序": 400,
+   "电商": 397
+  }
+ },
+ "datefmt": {
+  "orders.order_date": {
+   "YYYY-MM-DD": 25205,
+   "YYYY/MM/DD": 345,
+   "YYYY.MM.DD": 249,
+   "DD/MM/YYYY?": 83,
+   "其他:2026年06月24日": 3,
+   "其他:2025年09月30日": 3,
+   "其他:2025年07月12日": 2,
+   "其他:2026年10月27日": 2,
+   "其他:2025年11月14日": 2,
+   "其他:2026年04月04日": 2,
+   "其他:2025年09月05日": 2,
+   "其他:2026年10月10日": 2,
+   "其他:2026年10月21日": 2,
+   "其他:2026年07月18日": 1,
+   "其他:2026年11月01日": 1
+  },
+  "orders.created_at": {
+   "YYYY-MM-DD HH:MM:SS": 25997
+  },
+  "customers.register_date": {
+   "YYYY-MM-DD": 1817,
+   "YYYY/MM/DD": 297,
+   "YYYY.MM.DD": 210,
+   "DD/MM/YYYY?": 71,
+   "其他:2026年09月23日": 2,
+   "其他:2026年02月13日": 2,
+   "其他:2024年09月01日": 2,
+   "其他:2024年03月27日": 1,
+   "其他:2023年07月01日": 1,
+   "其他:2024年04月13日": 1,
+   "其他:2025年03月24日": 1,
+   "其他:2024年11月01日": 1,
+   "其他:2024年11月22日": 1,
+   "其他:2024年07月26日": 1,
+   "其他:2026年02月08日": 1
+  },
+  "customers.birthday": {
+   "YYYY-MM-DD": 1784,
+   "YYYY/MM/DD": 295,
+   "YYYY.MM.DD": 234,
+   "DD/MM/YYYY?": 78,
+   "其他:1981年08月22日": 1,
+   "其他:1963年07月31日": 1,
+   "其他:1981年07月29日": 1,
+   "其他:1991年03月28日": 1,
+   "其他:1961年01月28日": 1,
+   "其他:1979年08月11日": 1,
+   "其他:1995年12月16日": 1,
+   "其他:2001年11月21日": 1,
+   "其他:1964年04月06日": 1,
+   "其他:1985年05月25日": 1,
+   "其他:2002年03月22日": 1
+  },
+  "products.created_at": {
+   "YYYY-MM-DD": 400
+  },
+  "products.updated_at": {
+   "YYYY-MM-DD": 400
+  },
+  "refunds.refund_date": {
+   "YYYY-MM-DD": 200
+  }
+ },
+ "ri": {
+  "orders_customer_orphan": 277,
+  "orders_customer_null": 1020,
+  "orders_product_orphan": 515,
+  "sample_orphan_customer": [
+   {
+    "order_id": "O202502118",
+    "line_no": "2",
+    "order_date": "2025-03-12",
+    "customer_id": "C99999",
+    "product_id": "P0270",
+    "quantity": "4",
+    "unit_price": "362.02",
+    "discount_rate": "0.28",
+    "pay_amount": "1042.62",
+    "cost_amount": "764.4",
+    "channel": "线上",
+    "store_id": "",
+    "order_status": "已完成",
+    "created_at": "2025-03-12 11:17:00"
+   },
+   {
+    "order_id": "O202604150",
+    "line_no": "1",
+    "order_date": "2026-05-16",
+    "customer_id": "C99999",
+    "product_id": "P0078",
+    "quantity": "4",
+    "unit_price": "62.77",
+    "discount_rate": "0.05",
+    "pay_amount": "238.53",
+    "cost_amount": "107.04",
+    "channel": "电商",
+    "store_id": "",
+    "order_status": "已完成",
+    "created_at": "2026-05-16 19:41:00"
+   },
+   {
+    "order_id": "O202602995",
+    "line_no": "2",
+    "order_date": "2026-08-25",
+    "customer_id": "C99999",
+    "product_id": "P0296",
+    "quantity": "4",
+    "unit_price": "1855.69",
+    "discount_rate": "0.2",
+    "pay_amount": "5938.21",
+    "cost_amount": "4850.32",
+    "channel": "小程序",
+    "store_id": "",
+    "order_status": "已完成",
+    "created_at": "2026-08-25 11:23:00"
+   },
+   {
+    "order_id": "O202607778",
+    "line_no": "1",
+    "order_date": "2026-10-07",
+    "customer_id": "C99999",
+    "product_id": "P0233",
+    "quantity": "2",
+    "unit_price": "2264.75",
+    "discount_rate": "0.21",
+    "pay_amount": "3578.31",
+    "cost_amount": "3274.18",
+    "channel": "线下",
+    "store_id": "S05",
+    "order_status": "已退款",
+    "created_at": "2026-10-07 15:29:00"
+   },
+   {
+    "order_id": "O202608949",
+    "line_no": "2",
+    "order_date": "2026-07-11",
+    "customer_id": "C99999",
+    "product_id": "P0104",
+    "quantity": "2",
+    "unit_price": "1351.63",
+    "discount_rate": "0.05",
+    "pay_amount": "2568.1",
+    "cost_amount": "1574.48",
+    "channel": "小程序",
+    "store_id": "",
+    "order_status": "已完成",
+    "created_at": "2026-07-11 16:58:00"
+   }
+  ],
+  "refund_orphan": 15
+ },
+ "amount": {
+  "pay_mismatch": 388,
+  "sample": [
+   [
+    77,
+    2496.68,
+    2078.87
+   ],
+   [
+    84,
+    1030.43,
+    999.41
+   ],
+   [
+    167,
+    5957.14,
+    5987.13
+   ],
+   [
+    208,
+    6741.58,
+    7783.08
+   ],
+   [
+    253,
+    2029.36,
+    2370.26
+   ]
+  ],
+  "no_discount_mismatch": 25193,
+  "cost_null": 1327
+ },
+ "valid": {
+  "quantity_le0": 522,
+  "unit_price_le0": 265,
+  "discount_out": 410,
+  "pay_le0": 1176,
+  "cost_le0": 494,
+  "store_null_online": 440,
+  "store_missing_offline": 0
+ },
+ "time": {
+  "created_before_order": 280,
+  "sample": [
+   [
+    278,
+    "O202606935",
+    "2026-09-11",
+    "2026-09-09 12:44:00"
+   ],
+   [
+    469,
+    "O202600538",
+    "2026-08-06",
+    "2026-08-04 17:04:00"
+   ],
+   [
+    526,
+    "O202517949",
+    "2025-01-08",
+    "2025-01-06 09:55:00"
+   ],
+   [
+    777,
+    "O202614345",
+    "2026-11-14",
+    "2026-11-12 17:24:00"
+   ],
+   [
+    898,
+    "O202610290",
+    "2026-07-02",
+    "2026-06-30 16:50:00"
+   ]
+  ],
+  "order_date_max": "30/10/2025",
+  "order_date_min": "01/03/2026"
+ },
+ "refund": {
+  "over_pay": 10,
+  "sample": [
+   [
+    "RF00001",
+    "1240.61",
+    "992.49"
+   ],
+   [
+    "RF00002",
+    "3149.41",
+    "2519.53"
+   ],
+   [
+    "RF00003",
+    "2904.80",
+    "2323.84"
+   ],
+   [
+    "RF00037",
+    "-855.69",
+    "-1687.15"
+   ],
+   [
+    "RF00057",
+    "-2757.05",
+    "-5144.64"
+   ]
+  ],
+  "reason": {
+   "质量问题": 42,
+   "其他": 54,
+   "七天无理由": 52,
+   "发错货": 52
+  },
+  "orphan": 15
+ },
+ "customers_v2": {
+  "is_blacklist": {
+   "是": 68,
+   "否": 2432
+  },
+  "prefer_channel": {
+   "": 898,
+   "线下": 405,
+   "线上": 400,
+   "小程序": 400,
+   "电商": 397
+  },
+  "diff_rows": 0
+ },
+ "category": {
+  "个护清洁": 57,
+  "数码配件": 40,
+  "家居纺织": 59,
+  "Digital": 2,
+  "厨房用品": 41,
+  "文具办公": 46,
+  "家用电器": 41,
+  "食品饮料": 46,
+  "运动户外": 47,
+  "Food & Beverage": 4,
+  "Home Textile": 4,
+  "Personal Care": 4,
+  "Kitchen": 2,
+  "Sports": 2,
+  "家电": 2,
+  "Stationery": 2,
+  "Home Appliance": 1
+ }
+}
