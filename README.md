@@ -1,7 +1,10 @@
 # 企业数据资产目录与质量巡检助手
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > 期末大作业 · 题目 A｜方向：数据管理（数据标准 / 数据质量 / 元数据与血缘）
 > 云栖生活用品有限公司（虚构）数据治理项目 · v1.2
+> 仓库：<https://github.com/xiaoxiao552/data-asset-inspector> ｜ 在线演示：<https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL>
 
 一个可离线运行的数据资产盘点与质量巡检工具：**资产目录（主题域→表→字段→血缘）+ 18 条质量规则（变更后 24 条）的巡检 + 0—100 质量分 + 人工/机器对账 + v1/v2 变更对比**。全部结果由脚本从原始 CSV 现算，报告中每个数字都能按本仓库的脚本复现。
 

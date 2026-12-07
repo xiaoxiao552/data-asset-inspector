@@ -227,7 +227,7 @@ def build_paper(doc):
 
     heading(doc, "（三）技术说明", 2)
     body(doc, "工具以 Python 3.13 标准库实现，运行时零第三方依赖：csv 读数据、datetime 处理多格式日期、http.server 提供本地服务，前端为单文件 HTML。"
-              "双击 03_应用/启动.bat 或执行 python run.py serve 即可启动（默认 http://127.0.0.1:8765），无需联网、无需安装依赖；另有在线演示地址 https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL （账号 admin / Dy2026#demo，teacher 同密码），两者同源码同数据；"
+              "双击 03_应用/启动.bat 或执行 python run.py serve 即可启动（默认 http://127.0.0.1:8765），无需联网、无需安装依赖；源码仓库 https://github.com/xiaoxiao552/data-asset-inspector ，在线演示地址 https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL （账号 admin / Dy2026#demo，teacher 同密码），两者同源码同数据；"
               "matplotlib 与 openpyxl 仅用于导出图表和 Excel 手算稿，缺失时自动跳过，不影响巡检。")
     body(doc, "代码按职责拆分为 8 个模块：loader（以 utf-8-sig 读取、全字段字符串、显式日期解析）、profile（粒度/缺失/枚举/参照完整性/金额勾稽）、"
               "rules（18 条 v1 规则 + 6 条 v2 新增规则，每条给出命中行号与主键证据）、scoring（质量分与敏感性）、catalog（主题域/表/字段/血缘与检索）、"
@@ -577,7 +577,8 @@ def build_gov(doc):
     body(doc, "纯标准库实现（csv / datetime / http.server），双击 03_应用/启动.bat 或 python run.py serve 启动，默认 127.0.0.1:8765；"
               "命令行 python run.py inspect --version v2 输出同一套结果；python run.py export 一键重出全部过程材料与图表。"
               "原始数据只读，清洗结果另存 01_数据/清洗后数据/，符合“不得修改原始文件”的边界。")
-    body(doc, "在线演示（提交用登录链接）：https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL ，"
+    body(doc, "源码与版本历史：https://github.com/xiaoxiao552/data-asset-inspector （4 次提交，含修复记录）。"
+              "在线演示（提交用登录链接）：https://data-asset-inspector.app.workbuddy.host/?sharecode=GUOHYRW2CL ，"
               "演示账号 admin / Dy2026#demo，复核账号 teacher / 同密码。该实例与本地版同源码、同数据、同规则，"
               "登录后同样呈现六个页签；未登录访问数据接口返回 401，错误密码不通过，登录成功下发 HttpOnly 会话 Cookie。")
 
